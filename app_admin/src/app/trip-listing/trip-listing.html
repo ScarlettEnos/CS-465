@@ -1,7 +1,12 @@
 <p style="display: none;">Trips count: {{ trips.length }}</p>
 
 <div>
-    <button (click)="addTrip()" class=" btn btn-info">Add Trip</button>
+    <button
+    *ngIf="isLoggedIn()"
+    (click)="addTrip()"
+    class="btn btn-info">
+    Add Trip
+</button>
 </div>
 <div class="row">
   @for (trip of trips; track trip.code) {
